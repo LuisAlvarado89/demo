@@ -30,7 +30,7 @@ public class AppFlowPane extends Application {
         root.setHgap(10);
         root.setVgap(10);
         root.setAlignment(Pos.CENTER);
-        root.setOrientation(Orientation.VERTICAL);
+
 
         scene = new Scene(root, 500, 300);
 

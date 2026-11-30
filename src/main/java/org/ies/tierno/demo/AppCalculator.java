@@ -56,6 +56,7 @@ public class AppCalculator extends Application {
 
 
             // Colocar los botones en la cuadrícula
+
             root.add(btn[i], colum, fila);
             colum++;
 

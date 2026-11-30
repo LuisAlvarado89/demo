@@ -77,6 +77,7 @@ public class LoginDam extends Application {
     }
 
     public static void main(String[] args) {
+
         launch();
     }
 }

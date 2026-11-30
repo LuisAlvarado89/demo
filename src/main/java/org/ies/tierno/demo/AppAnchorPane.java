@@ -29,12 +29,12 @@ public class AppAnchorPane extends Application {
 
         // Rectángulo turquesa
         Region rectanguloTurquesa = new Region();
-        rectanguloTurquesa.setPrefHeight(64);
+        rectanguloTurquesa.setPrefHeight(110);
         rectanguloTurquesa.setStyle("-fx-background-color: #4CC4AF;");
 
-        AnchorPane.setTopAnchor(rectanguloTurquesa, 34.0);
+        AnchorPane.setTopAnchor(rectanguloTurquesa, 50.0);
         AnchorPane.setLeftAnchor(rectanguloTurquesa, 0.0);
-        AnchorPane.setRightAnchor(rectanguloTurquesa, 85.0);
+        AnchorPane.setRightAnchor(rectanguloTurquesa, 0.0);
 
         // Rectángulo azul inferior
         Region rectanguloAzul = new Region();
