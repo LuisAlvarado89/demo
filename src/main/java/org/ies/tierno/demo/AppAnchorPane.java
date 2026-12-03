@@ -1,12 +1,12 @@
 package org.ies.tierno.demo;
 
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Region;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-
-
 
 public class AppAnchorPane extends Application {
 
@@ -14,52 +14,58 @@ public class AppAnchorPane extends Application {
     public void start(Stage stage) {
 
         // Panel principal
-        AnchorPane panel = new AnchorPane();
+        AnchorPane root = new AnchorPane();
+        root.setStyle("-fx-background-color: #CFA779;");
 
-        panel.setStyle("-fx-background-color: #CFA879;");
+        // Rectangulo verde superior
+        Button verde = new Button();
+        verde.setPrefSize(347, 67);
+        verde.setStyle("-fx-background-color: #6D9959;");
 
-        // Barra verde superior
-        Region barraVerde = new Region();
-        barraVerde.setPrefHeight(34);
-        barraVerde.setStyle("-fx-background-color: #6C9B59;");
+        AnchorPane.setTopAnchor(verde, 5.0);
+        AnchorPane.setLeftAnchor(verde, 0.0);
+        AnchorPane.setRightAnchor(verde, 0.0);
 
-        AnchorPane.setTopAnchor(barraVerde, 0.0);
-        AnchorPane.setLeftAnchor(barraVerde, 0.0);
-        AnchorPane.setRightAnchor(barraVerde, 0.0);
+        // Rectangulo turquesa
+        Button turquesa = new Button();
+        turquesa.setPrefSize(163, 140);
+        turquesa.setStyle("-fx-background-color: #4BC5AE;");
 
-        // Rectángulo turquesa
-        Region rectanguloTurquesa = new Region();
-        rectanguloTurquesa.setPrefHeight(64);
-        rectanguloTurquesa.setStyle("-fx-background-color: #4CC4AF;");
+        AnchorPane.setTopAnchor(turquesa, 73.0);
+        AnchorPane.setLeftAnchor(turquesa, 4.0);
+        AnchorPane.setRightAnchor(turquesa, 175.0);
 
-        AnchorPane.setTopAnchor(rectanguloTurquesa, 34.0);
-        AnchorPane.setLeftAnchor(rectanguloTurquesa, 0.0);
-        AnchorPane.setRightAnchor(rectanguloTurquesa, 85.0);
+        // Rectangulo azul inferior
+        Button azul = new Button();
+        azul.setPrefSize(165, 55);
+        azul.setMinSize(165, 55);
+        azul.setMaxSize(165, 55);
+        azul.setStyle("-fx-background-color: #559BD1;");
 
-        // Rectángulo azul inferior
-        Region rectanguloAzul = new Region();
-        rectanguloAzul.setPrefSize(73, 25);
-        rectanguloAzul.setStyle("-fx-background-color: #529DD1;");
+        // HBox para centrar el rectangulo azul
+        HBox contenedorAzul = new HBox();
 
-        AnchorPane.setBottomAnchor(rectanguloAzul, 0.0);
-        AnchorPane.setLeftAnchor(rectanguloAzul, 50.0);
+        contenedorAzul.setAlignment(Pos.CENTER);
+        contenedorAzul.getChildren().add(azul);
 
-        // Añadir elementos
-        panel.getChildren().addAll(
-                barraVerde,
-                rectanguloTurquesa,
-                rectanguloAzul
-        );
+        // centrar el HBox
+        AnchorPane.setBottomAnchor(contenedorAzul, 0.0);
+        AnchorPane.setLeftAnchor(contenedorAzul, 0.0);
+        AnchorPane.setRightAnchor(contenedorAzul, 0.0);
 
-        // Escena
-        Scene scene = new Scene(panel, 470, 286);
+        // Añadir elementos al panel principal
+        root.getChildren().addAll(verde, turquesa, contenedorAzul);
 
-        stage.setTitle("Tarea 9 - AnchorPane");
+        // Crear escena
+        Scene scene = new Scene(root, 350, 635);
+
+        stage.setTitle("Ejercicio AnchorPane");
         stage.setScene(scene);
         stage.show();
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
 }
+

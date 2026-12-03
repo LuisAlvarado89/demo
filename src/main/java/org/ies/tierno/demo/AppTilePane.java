@@ -27,7 +27,7 @@ public class AppTilePane extends Application {
             btn[i] = new Button("Botón nº" + (i + 1));
             root.getChildren().add(btn[i]);
         }
-        root.getChildren().add(new Button("Este botón es dhercan391@gmail.comextremadamente largo"));
+        root.getChildren().add(new Button("extremadamente "));
 
 
         root.setHgap(10);
