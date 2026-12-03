@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 public class AppInterface extends Application {
     public static Scene scene;
 
-    int numeroSecreto = 89;
+    int numeroSecreto = 64;
     int intentos = 0;
 
     @Override
@@ -68,6 +68,19 @@ public class AppInterface extends Application {
 
         //Evento para el botón Reiniciar
 
+        reiniciar.setOnAction(event -> {
+            numeroSecreto++;
+
+            if (numeroSecreto > 100) {
+                numeroSecreto = 1;
+            }
+            intentos = 0;
+
+            numIntentos.setText("Intentos: 0");
+            resultado.setText("¡Empieza de nuevo!");
+            campoNum.setText("");
+
+        });
 
 
         Scene scene = new Scene(principal, 400, 350);

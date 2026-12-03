@@ -66,6 +66,7 @@ public class AppCalculator extends Application {
             btn[i].setMaxHeight(Double.MAX_VALUE);
 
 
+            // Colocar los botones en la cuadrícula
             root.add(btn[i], colum, fila);
 
             colum++;
