@@ -1,6 +1,7 @@
 package org.ies.tierno.demo;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,40 +10,56 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.geometry.Insets;
+
+import java.util.Random;
 
 public class AppInterface extends Application {
     public static Scene scene;
 
-    int numeroSecreto = 64;
+    Random random = new Random();
+    int numeroSecreto = random.nextInt(100) + 1;
     int intentos = 0;
 
     @Override
     public void start(Stage stage) throws Exception {
 
         //<Contenedor Principal
-        VBox principal = new VBox(15);
+        VBox principal = new VBox(20);
         principal.setAlignment(Pos.CENTER);
+        principal.setSpacing(15);
+        principal.setPadding(new Insets(25)); //para ajustar margen
+
 
         //Elementos de la pantalla
 
         Label titulo = new Label("ADIVINA EL NUMERO ");
         Label instrucciones = new Label("Introduce un número del 1 al 100");
 
+        //setStyle siver para cambiar el tamaño de letra
+        titulo.setStyle("-fx-font-size: 24px;");
+        instrucciones.setStyle("-fx-font-size: 18px;");
+
         TextField campoNum = new TextField();
         campoNum.setPromptText("Introduce un número");
+        campoNum.setPrefHeight(30); //para ajustar el ancho de la pantalla donde pones los nums
 
         Label resultado = new Label("¡Empieza a jugar!");
         Label numIntentos = new Label("Intentos: 0");
+        resultado.setStyle("-fx-font-size: 18px;");
+        numIntentos.setStyle("-fx-font-size: 16px;");
 
 
         //Hbox para los botones
 
-        HBox botones = new HBox(10);
+        HBox botones = new HBox(15);
         botones.setAlignment(Pos.CENTER);
 
         //Botones
         Button comprobar = new Button("Comprobar");
         Button reiniciar = new Button("Reiniciar");
+        comprobar.setStyle("-fx-font-size: 14px;");
+        reiniciar.setStyle("-fx-font-size: 14px;");
 
         botones.getChildren().addAll(comprobar, reiniciar);
 
@@ -69,11 +86,8 @@ public class AppInterface extends Application {
         //Evento para el botón Reiniciar
 
         reiniciar.setOnAction(event -> {
-            numeroSecreto++;
+            numeroSecreto = random.nextInt(100) + 1;
 
-            if (numeroSecreto > 100) {
-                numeroSecreto = 1;
-            }
             intentos = 0;
 
             numIntentos.setText("Intentos: 0");
