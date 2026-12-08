@@ -10,11 +10,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.geometry.Insets;
 
 import java.util.Random;
 
-public class AppInterface extends Application {
+public class AppGame extends Application {
     public static Scene scene;
 
     Random random = new Random();
@@ -97,7 +96,7 @@ public class AppInterface extends Application {
         });
 
 
-        Scene scene = new Scene(principal, 400, 350);
+        Scene scene = new Scene(principal, 450, 400);
         stage.setScene(scene);
         stage.show();
 
